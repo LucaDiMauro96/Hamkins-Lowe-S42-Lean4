@@ -12,8 +12,10 @@ This roadmap builds first-order sentence valuations on the forcing cone above a 
 $r$. Each propositional atom is assigned a sentence in the membership language, not an
 arbitrary metatheoretic predicate. At every CTM $r$ realizing a genuine closed $V=L$
 sentence, the principal theorem is the rooted Hamkins–Löwe equivalence
+
 $$\mathsf{S4.2}\vdash\varphi\quad\Longleftrightarrow\quad
-\operatorname{CTMForcingValidAt}(r,\varphi).$$
+\mathrm{CTMForcingValidAt}(r,\varphi).$$
+
 Validity ranges over every first-order sentence valuation, with each box evaluated on
 the current node's forcing successors. The root and its $V=L$ realization are inputs; no
 root-existence or consistency theorem is asserted.
@@ -226,7 +228,7 @@ ground. Its characteristic real cannot belong to a transitive model with the sam
 ordinals and pairing code. Construct alternating Cohen extensions that decode this real
 jointly, so no common further forcing extension exists. Deduce `forcingFrame_notS42`,
 `ctmForcingFrame_notS42`, and `sentenceForcingFrame_notS42`. Use the valuation
-$V(a,L):=\operatorname{ForcingExtends}(N,L)$ to falsify $.2$ externally.
+$V(a,L):=\mathrm{ForcingExtends}(N,L)$ to falsify $.2$ externally.
 
 **Checks.**
 - The Woodin pair supplies two genuine forcing extensions with no common further forcing
@@ -362,13 +364,13 @@ and predecessor GCH plus traces for a common root.
 
 ### 5.3 Positive de dicto flips and lower preservation
 
-Use bounded $\operatorname{Add}$ at positive stages to turn GCH off while preserving lower
+Use bounded $\mathrm{Add}$ at positive stages to turn GCH off while preserving lower
 coordinates, and the GCH–Lévy collapse $\mathrm{Col}(\kappa^+,\mathcal P(\kappa))$ to
 turn it on with lower preservation. Restrict the Add chain condition to nodes with
 predecessor GCH, prepare false intervals and restore them from top to bottom. Package
 FSS2-reflecting true and false operations, reflecting active buttons. The true operation
-preserves switches with \(k<m\); the complete false operation preserves those with
-\(k\le m\). Higher values are repaired by finite recursion rather than asserted unchanged.
+preserves switches with $k\lt m$; the complete false operation preserves those with
+$k\le m$. Higher values are repaired by finite recursion rather than asserted unchanged.
 
 **Checks.**
 - `no_oneStep_two_fixed_GCH_switches` collapses two fixed infinite ground ordinals

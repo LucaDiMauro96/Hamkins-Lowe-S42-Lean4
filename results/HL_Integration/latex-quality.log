@@ -1,0 +1,4 @@
+PASS: latexmk exit 0; 25 pages (required 22–25); abstract 201 words (required 180–230); 23 proof environments free of Lean/listing/raggedright markup
+PASS: no LaTeX errors/warnings, undefined references, overfull/underfull boxes, missing characters, or ?? in PDF text
+PAPER SOURCE SHA256: 7378dc4ad48064219ae54028f985fbf1a6510a29a4aea1e24a2ded36bb0a15a9
+PAPER PDF SHA256: 2152bfbbe6380a289634abc6c08f8c0df46d5a1a5d59c6600266a5422b550171

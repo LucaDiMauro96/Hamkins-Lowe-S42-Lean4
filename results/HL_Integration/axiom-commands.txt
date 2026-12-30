@@ -1,0 +1,126 @@
+import Standalone.HL.HamkinsLoweModal
+import Standalone.HL.HamkinsLoweFiniteCanonicalCounterexample
+import Standalone.HL.HamkinsLoweIndependentControls
+import Standalone.HL.HamkinsLoweIntegrationAudit
+import Standalone.HL.ForcingModalHL
+import Standalone.HL.ForcingErgodicHL
+import Standalone.HL.ZFCForcingHL
+import Standalone.HL.ZFCForcingTheorem
+import Standalone.HL.ZFCCohenLevy
+import Standalone.HL.HamkinsLoweComplete
+import Standalone.HL.ZFCForcingIteration
+import Standalone.HL.HamkinsLoweMain
+import Standalone.HL.HamkinsLoweUnconditional
+import Standalone.HL.ZFCConstructibility
+import Standalone.HL.ZFCSatisfactionAndSquares
+import Standalone.HL.S42Unraveling
+import Standalone.HL.HamkinsLoweFinal
+set_option warningAsError true
+#print axioms ChoiceAssembly.pNameGenericExtension
+#print axioms Coordinator.RootedAfterCondensation.hamkins_lowe_unconditional_of_selectedGeneric
+#print axioms ForcingErgodicFrequency.HasFrequency
+#print axioms ForcingErgodicFrequency.Integration.pure_switch_weight_dependence_bool
+#print axioms ForcingErgodicFrequency.ae_limit_frequency_exists_iid
+#print axioms ForcingErgodicFrequency.ae_limit_frequency_exists_of_birkhoff
+#print axioms ForcingErgodicHL.Trajectory
+#print axioms ForcingErgodicHL.bernoulliMeasure
+#print axioms ForcingErgodicHL.ergodic_shift_bernoulliMeasure
+#print axioms ForcingModalHL.Audit.not_countable_carrier
+#print axioms ForcingModalHL.ForcingBoxSyntax
+#print axioms ForcingModalHL.ForcingExtends
+#print axioms ForcingModalHL.SetSentence
+#print axioms ForcingModalHL.forcing_s42_soundness
+#print axioms ForcingModalHL.realize_forceTranslation
+#print axioms ForcingModalHLAudit.not_CH_internal
+#print axioms HamkinsLoweComplete.CTMForcingBoxSyntax
+#print axioms HamkinsLoweComplete.CTMRealizeIn
+#print axioms HamkinsLoweComplete.ctmForcingFrame_notS42
+#print axioms HamkinsLoweComplete.hamkins_lowe_completeness
+#print axioms HamkinsLoweComplete.hamkins_lowe_external_validity_mismatch
+#print axioms HamkinsLoweComplete.sentenceForcingFrame_notS42
+#print axioms HamkinsLoweFinal.FixedLSwitchRefutation.no_oneStep_two_fixed_GCH_switches
+#print axioms HamkinsLoweIntegrationAudit.CertifiedForcingExtends
+#print axioms HamkinsLoweIntegrationAudit.certifiedForcingExtends_eq_of_replacementClosed
+#print axioms HamkinsLoweIntegrationAudit.not_CH_internal_every_model
+#print axioms HamkinsLoweIntegrationAudit.not_countable_TransZFModel
+#print axioms HamkinsLoweIntegrationAudit.sixFrame
+#print axioms HamkinsLoweIntegrationAudit.sixWorld_no_join_left_right
+#print axioms HamkinsLoweMain.CTMForcingValidAt
+#print axioms HamkinsLoweMain.hamkins_lowe_main_theorem_of_syntax_trans_two_and_controls
+#print axioms HamkinsLoweModal.FiniteCanonicalCounterexample.IsRelativeMCS
+#print axioms HamkinsLoweModal.FiniteCanonicalCounterexample.rawSixClosureFrame_not_transitive
+#print axioms HamkinsLoweModal.FiniteCanonicalCounterexample.sixClosure
+#print axioms HamkinsLoweModal.FiniteCanonicalCounterexample.six_formula_counterexample
+#print axioms HamkinsLoweModal.IndependentControls.FiniteJoinPreOrder
+#print axioms HamkinsLoweModal.IndependentControls.IndependentControlFamilyModal
+#print axioms HamkinsLoweModal.IndependentControls.finite_s42_falsifiability_by_controls
+#print axioms HamkinsLoweModal.IndependentControls.finite_s42_frame_simulation_by_controls
+#print axioms HamkinsLoweModal.IndependentControls.preLatticeLabel
+#print axioms HamkinsLoweModal.IndependentControls.sixFrame_no_finiteJoinPreOrder
+#print axioms HamkinsLoweModal.IsStrictRatchet
+#print axioms HamkinsLoweModal.ModalFormula
+#print axioms HamkinsLoweModal.ModalFrame
+#print axioms HamkinsLoweModal.S42Derivable
+#print axioms HamkinsLoweModal.S42Unraveling.SimplePaths.baledPreTree
+#print axioms HamkinsLoweModal.S42Unraveling.finitePreLatticeCover
+#print axioms HamkinsLoweModal.S42Unraveling.finitePreLatticeUnravelingReduction
+#print axioms HamkinsLoweModal.button_permanence
+#print axioms HamkinsLoweModal.s42_finite_completeness
+#print axioms HamkinsLoweModal.strictRatchet_not_const_top
+#print axioms HamkinsLoweModal.switch_not_button
+#print axioms HamkinsLoweUnconditional.BoxSyntax.ctmForcingBoxSyntax
+#print axioms HamkinsLoweUnconditional.Constructibility.UniformSatisfactionFormula
+#print axioms HamkinsLoweUnconditional.Constructibility.canonicalLLevel
+#print axioms HamkinsLoweUnconditional.ProductProjection.groundGroundProductProjection
+#print axioms HamkinsLoweUnconditional.ctmForcingTwoLaw_of_boxSyntax
+#print axioms HamkinsLoweUnconditional.hamkins_lowe_unconditional_of_control_constructor
+#print axioms InternalRecursion.internal_recursion_exists_unique
+#print axioms Phase19.RootedAssembly.concreteSmallSectionNameBoundConstructor
+#print axioms Phase19.RootedAssembly.hamkins_lowe_unconditional_rooted
+#print axioms Phase19.SharedLowPrefix.exists_fss2PatternSequence
+#print axioms Phase19.SharedLowPrefix.fss2AddPoset_step
+#print axioms SatisfactionExtraction.V_eq_L_sentence
+#print axioms SatisfactionExtraction.canonicalLLevel
+#print axioms SatisfactionExtraction.canonicalLLevel_forcingExtends_eq
+#print axioms SatisfactionExtraction.ctmRealize_V_eq_L_sentence
+#print axioms SatisfactionExtraction.uniformSatisfactionFormula
+#print axioms SwarmM1.Phase16FSS2ControlAssembly.hamkins_lowe_unconditional_of_fss2ButtonPattern
+#print axioms SwarmM1.Phase17NormalizedNames.internalInj_square_currentLAlephCardinal
+#print axioms SwarmM1.Phase19NameCount.smallNameCode
+#print axioms SwarmM1.Phase19NameCount.smallSectionNames
+#print axioms SwarmM1.PointwiseCondensation.canonicalCondensation_of_VEqualsL
+#print axioms SwarmM1.PointwiseCondensation.collapse_canonicalLLevel
+#print axioms SwarmM1.PointwiseCondensation.finiteCanonicalGCH_of_VEqualsL
+#print axioms SwarmM2.InternalDeltaInduction.canonicalInternalDeltaSystems_of_pivotalRecursion
+#print axioms SwarmM3.Phase16FSS2.ctmRealize_fss2Sentence
+#print axioms SwarmM3.Phase16FSS2.ctmRealize_fss2Sentence_persistent
+#print axioms SwarmM3.Phase16FSS2.fss2Sentence
+#print axioms SwarmM3.Phase19SharedCompositionAudit.hamkins_lowe_unconditional_rooted_of_sharedLowPrefix
+#print axioms SwarmM7.InternalDeltaProof.smallSubsetUniverse
+#print axioms Woodin.OrderType.exists_nonAmalgamatingPair
+#print axioms Woodin.OrderType.forbiddenRelation
+#print axioms Woodin.OrderType.not_genericExtensionDirected
+#print axioms ZFCCohenLevy.FrameS42Audit.forcingFrame
+#print axioms ZFCCohenLevy.FrameS42Audit.forcingFrame_notS42
+#print axioms ZFCCohenLevy.levyForcingPoset
+#print axioms ZFCCohenLevy.levyPadGraph
+#print axioms ZFCCohenLevyAudit.NonAmalgamatingPair
+#print axioms ZFCConstructibility.LCarrier
+#print axioms ZFCConstructibility.LCarrier_subset
+#print axioms ZFCConstructibility.Regularity.isInternallyRegular_LOmega1
+#print axioms ZFCConstructibility.V_eq_L_of_satisfaction
+#print axioms ZFCConstructibility.ctmRealize_V_eq_L_of_satisfaction
+#print axioms ZFCForcingHL.ForcingPoset
+#print axioms ZFCForcingHL.ForcingTheoremHolds
+#print axioms ZFCForcingHL.PNameGenericExtension
+#print axioms ZFCForcingHL.ZFCTransModel
+#print axioms ZFCForcingHL.internalChoice_of_wellOrderableInjections
+#print axioms ZFCForcingIntegration.canonicalUniformRepresentation
+#print axioms ZFCForcingIntegration.forcingTheoremHolds
+#print axioms ZFCForcingIteration.General.TwoStepData.twoStepPoset
+#print axioms ZFCForcingIteration.General.sentenceForcingFrame_isTransitive
+#print axioms ZFCForcingIteration.General.two_step_iteration_trans
+#print axioms ZFCForcingIteration.ProductTruth.exists_product_generic_and_sentence_factor
+#print axioms ZFCForcingIteration.ground_two_step_iteration_trans
+#print axioms ZFCForcingIteration.new_ctm_forcing_not_directed
+#print axioms ZFCForcingIteration.product_extension_eq_twoStep

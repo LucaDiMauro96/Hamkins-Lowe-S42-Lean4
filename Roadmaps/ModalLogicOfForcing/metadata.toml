@@ -1,0 +1,4 @@
+topic = "math.LO"
+core = true
+id = "ModalLogicOfForcing"
+facades = ["Standalone.HL.HamkinsLoweFinal"]

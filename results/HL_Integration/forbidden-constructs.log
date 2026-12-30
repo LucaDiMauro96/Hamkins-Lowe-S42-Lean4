@@ -1,0 +1,5 @@
+HL LEAN FILES: 17
+RAW sorry/admit/native_decide/sorryAx HITS: 0
+CODE sorry/admit/native_decide/sorryAx/axiom/opaque HITS: 0
+INFORMATIONAL axiom/opaque WORDS ANYWHERE (comments included): 11
+PASS: no forbidden declarations or tactics; axiom/opaque occurrences are prose only

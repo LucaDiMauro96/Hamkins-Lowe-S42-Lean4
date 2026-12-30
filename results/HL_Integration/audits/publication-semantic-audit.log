@@ -1,0 +1,41 @@
+@Phase19.RootedAssembly.hamkins_lowe_unconditional_rooted : ∀ {α : Type (u_1 + 1)} (r : HamkinsLoweComplete.CTM),
+  HamkinsLoweComplete.CTMRealizeIn r SatisfactionExtraction.V_eq_L_sentence →
+    ∀ (φ : HamkinsLoweModal.ModalFormula α), HamkinsLoweModal.S42Derivable φ ↔ HamkinsLoweMain.CTMForcingValidAt r φ
+@HamkinsLoweMain.CTMForcingValidAt : {α : Type (u_1 + 1)} →
+  HamkinsLoweComplete.CTM → HamkinsLoweModal.ModalFormula α → Prop
+@HamkinsLoweMain.modalToSentenceValuation : {α : Type (u_1 + 1)} →
+  HamkinsLoweComplete.CTMForcingBoxSyntax →
+    (α → HamkinsLoweModal.ModalFormula HamkinsLoweComplete.SentenceAtom) → α → ForcingModalHL.SetSentence
+@HamkinsLoweMain.satisfies_modalToSentenceValuation : ∀ {α : Type (u_1 + 1)}
+  (B : HamkinsLoweComplete.CTMForcingBoxSyntax) (τ : α → HamkinsLoweModal.ModalFormula HamkinsLoweComplete.SentenceAtom)
+  (φ : HamkinsLoweModal.ModalFormula α) (M : HamkinsLoweComplete.CTM),
+  HamkinsLoweModal.Satisfies (HamkinsLoweComplete.sentenceForcingFrame (HamkinsLoweMain.modalToSentenceValuation B τ)) M
+      φ ↔
+    HamkinsLoweModal.Satisfies (HamkinsLoweComplete.sentenceForcingFrame HamkinsLoweMain.baseSentenceValuation) M
+      (HamkinsLoweModal.IndependentControls.substitute τ φ)
+SatisfactionExtraction.ctmRealize_V_eq_L_sentence : ∀ (M : HamkinsLoweComplete.CTM),
+  HamkinsLoweComplete.CTMRealizeIn M SatisfactionExtraction.V_eq_L_sentence ↔
+    HamkinsLoweUnconditional.Constructibility.VEqualsL ↑M
+Woodin.OrderType.exists_nonAmalgamatingPair : ∀ (M : ZFCForcingHL.ZFCTransModel),
+  M.carrier.Countable → ∃ N K, ZFCCohenLevyAudit.NonAmalgamatingPair M N K
+HamkinsLoweComplete.ax2_not_externalForcingValid : ∀ (M : HamkinsLoweComplete.CTM),
+  ¬HamkinsLoweComplete.ExternalForcingValid (HamkinsLoweComplete.axiomTwo { down := () })
+HamkinsLoweUnconditional.ctmForcingTwoLaw_of_boxSyntax : ∀ (B : HamkinsLoweComplete.CTMForcingBoxSyntax),
+  ZFCForcingIteration.CTMFirstOrderForcingTwoLaw
+@HamkinsLoweModal.S42Unraveling.finitePreLatticeCover : {W α : Type u_1} →
+  (F : HamkinsLoweModal.ModalFrame W α) →
+    [Finite W] →
+      HamkinsLoweModal.IsS42Frame F →
+        {r : W} → HamkinsLoweModal.S42Unraveling.IsRootedAt F r → HamkinsLoweModal.S42Unraveling.FinitePreLatticeCover F
+@HamkinsLoweModal.s42_finite_completeness : ∀ {α : Type u_1} {φ : HamkinsLoweModal.ModalFormula α},
+  (∀ {W : Type u_1} (G : HamkinsLoweModal.ModalFrame W α),
+      Finite W → HamkinsLoweModal.IsS42Frame G → ∀ (w : W), HamkinsLoweModal.Satisfies G w φ) →
+    HamkinsLoweModal.S42Derivable φ
+'Phase19.RootedAssembly.hamkins_lowe_unconditional_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweMain.satisfies_modalToSentenceValuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatisfactionExtraction.ctmRealize_V_eq_L_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Woodin.OrderType.exists_nonAmalgamatingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweComplete.ax2_not_externalForcingValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweUnconditional.ctmForcingTwoLaw_of_boxSyntax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweModal.S42Unraveling.finitePreLatticeCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweModal.s42_finite_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,31 @@
+# Lake build artefacts
+build/
+.lake/
+*.olean
+*.trace
+
+# Scratch, swarm and Python local artefacts
+.scratch/
+.ultramath/
+__pycache__/
+
+# Local agent, TeX and discarded-file artefacts
+.skill/
+.tex/
+.trash/
+
+# Logs are release evidence under checks/ and in the local Collatz audit archive.
+*.log
+!**/checks/**
+!results/HL_Integration/*.log
+!results/HL_Integration/audits/*.log
+results/HL_Integration/Verify.lean
+!Collatz/Audit/*.log
+/Collatz/Audit/certificate_audit.coordinator.log
+
+# LaTeX auxiliaries (release ships only .tex and .pdf)
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

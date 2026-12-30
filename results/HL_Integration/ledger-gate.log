@@ -1,0 +1,3 @@
+PROVED #272. The argument was checked by: lean, model.
+  lean: PASS: checked the exact bare target and only its stated V=L premise; full-candidate and scratch integration compiles, final target 3090/full 8730 warningAsError builds, clean forbidden scan and standard-only axiom reports all pass
+  model: PASS: three complementary independent adversarial audits covered normalized names, factor certificates and final semantics; all found no concrete gap and were accepted after coordinator review

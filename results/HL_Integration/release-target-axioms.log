@@ -1,0 +1,160 @@
+'ChoiceAssembly.pNameGenericExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coordinator.RootedAfterCondensation.hamkins_lowe_unconditional_of_selectedGeneric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForcingErgodicFrequency.HasFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingErgodicFrequency.Integration.pure_switch_weight_dependence_bool' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForcingErgodicFrequency.ae_limit_frequency_exists_iid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingErgodicFrequency.ae_limit_frequency_exists_of_birkhoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForcingErgodicHL.Trajectory' does not depend on any axioms
+'ForcingErgodicHL.bernoulliMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingErgodicHL.ergodic_shift_bernoulliMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingModalHL.Audit.not_countable_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingModalHL.ForcingBoxSyntax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingModalHL.ForcingExtends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingModalHL.SetSentence' does not depend on any axioms
+'ForcingModalHL.forcing_s42_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingModalHL.realize_forceTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForcingModalHLAudit.not_CH_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweComplete.CTMForcingBoxSyntax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweComplete.CTMRealizeIn' depends on axioms: [propext, Quot.sound]
+'HamkinsLoweComplete.ctmForcingFrame_notS42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweComplete.hamkins_lowe_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweComplete.hamkins_lowe_external_validity_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweComplete.sentenceForcingFrame_notS42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweFinal.FixedLSwitchRefutation.no_oneStep_two_fixed_GCH_switches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweIntegrationAudit.CertifiedForcingExtends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweIntegrationAudit.certifiedForcingExtends_eq_of_replacementClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweIntegrationAudit.not_CH_internal_every_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweIntegrationAudit.not_countable_TransZFModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweIntegrationAudit.sixFrame' does not depend on any axioms
+'HamkinsLoweIntegrationAudit.sixWorld_no_join_left_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweMain.CTMForcingValidAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweMain.hamkins_lowe_main_theorem_of_syntax_trans_two_and_controls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.FiniteCanonicalCounterexample.IsRelativeMCS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.FiniteCanonicalCounterexample.rawSixClosureFrame_not_transitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.FiniteCanonicalCounterexample.sixClosure' depends on axioms: [propext, Quot.sound]
+'HamkinsLoweModal.FiniteCanonicalCounterexample.six_formula_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.IndependentControls.FiniteJoinPreOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweModal.IndependentControls.IndependentControlFamilyModal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.IndependentControls.finite_s42_falsifiability_by_controls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.IndependentControls.finite_s42_frame_simulation_by_controls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.IndependentControls.preLatticeLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweModal.IndependentControls.sixFrame_no_finiteJoinPreOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.IsStrictRatchet' does not depend on any axioms
+'HamkinsLoweModal.ModalFormula' does not depend on any axioms
+'HamkinsLoweModal.ModalFrame' does not depend on any axioms
+'HamkinsLoweModal.S42Derivable' does not depend on any axioms
+'HamkinsLoweModal.S42Unraveling.SimplePaths.baledPreTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweModal.S42Unraveling.finitePreLatticeCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweModal.S42Unraveling.finitePreLatticeUnravelingReduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweModal.button_permanence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweModal.s42_finite_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweModal.strictRatchet_not_const_top' does not depend on any axioms
+'HamkinsLoweModal.switch_not_button' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweUnconditional.BoxSyntax.ctmForcingBoxSyntax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweUnconditional.Constructibility.UniformSatisfactionFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweUnconditional.Constructibility.canonicalLLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweUnconditional.ProductProjection.groundGroundProductProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HamkinsLoweUnconditional.ctmForcingTwoLaw_of_boxSyntax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HamkinsLoweUnconditional.hamkins_lowe_unconditional_of_control_constructor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InternalRecursion.internal_recursion_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase19.RootedAssembly.concreteSmallSectionNameBoundConstructor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Phase19.RootedAssembly.hamkins_lowe_unconditional_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase19.SharedLowPrefix.exists_fss2PatternSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase19.SharedLowPrefix.fss2AddPoset_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatisfactionExtraction.V_eq_L_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatisfactionExtraction.canonicalLLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatisfactionExtraction.canonicalLLevel_forcingExtends_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatisfactionExtraction.ctmRealize_V_eq_L_sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatisfactionExtraction.uniformSatisfactionFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwarmM1.Phase16FSS2ControlAssembly.hamkins_lowe_unconditional_of_fss2ButtonPattern' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SwarmM1.Phase17NormalizedNames.internalInj_square_currentLAlephCardinal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SwarmM1.Phase19NameCount.smallNameCode' depends on axioms: [propext, Quot.sound]
+'SwarmM1.Phase19NameCount.smallSectionNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwarmM1.PointwiseCondensation.canonicalCondensation_of_VEqualsL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SwarmM1.PointwiseCondensation.collapse_canonicalLLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwarmM1.PointwiseCondensation.finiteCanonicalGCH_of_VEqualsL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SwarmM2.InternalDeltaInduction.canonicalInternalDeltaSystems_of_pivotalRecursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SwarmM3.Phase16FSS2.ctmRealize_fss2Sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwarmM3.Phase16FSS2.ctmRealize_fss2Sentence_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwarmM3.Phase16FSS2.fss2Sentence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwarmM3.Phase19SharedCompositionAudit.hamkins_lowe_unconditional_rooted_of_sharedLowPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SwarmM7.InternalDeltaProof.smallSubsetUniverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Woodin.OrderType.exists_nonAmalgamatingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Woodin.OrderType.forbiddenRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Woodin.OrderType.not_genericExtensionDirected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCCohenLevy.FrameS42Audit.forcingFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCCohenLevy.FrameS42Audit.forcingFrame_notS42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCCohenLevy.levyForcingPoset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCCohenLevy.levyPadGraph' depends on axioms: [propext, Quot.sound]
+'ZFCCohenLevyAudit.NonAmalgamatingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCConstructibility.LCarrier' depends on axioms: [propext, Quot.sound]
+'ZFCConstructibility.LCarrier_subset' depends on axioms: [propext, Quot.sound]
+'ZFCConstructibility.Regularity.isInternallyRegular_LOmega1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCConstructibility.V_eq_L_of_satisfaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCConstructibility.ctmRealize_V_eq_L_of_satisfaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingHL.ForcingPoset' depends on axioms: [propext, Quot.sound]
+'ZFCForcingHL.ForcingTheoremHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingHL.PNameGenericExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingHL.ZFCTransModel' depends on axioms: [propext, Quot.sound]
+'ZFCForcingHL.internalChoice_of_wellOrderableInjections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingIntegration.canonicalUniformRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingIntegration.forcingTheoremHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingIteration.General.TwoStepData.twoStepPoset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingIteration.General.sentenceForcingFrame_isTransitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZFCForcingIteration.General.two_step_iteration_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingIteration.ProductTruth.exists_product_generic_and_sentence_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZFCForcingIteration.ground_two_step_iteration_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingIteration.new_ctm_forcing_not_directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFCForcingIteration.product_extension_eq_twoStep' depends on axioms: [propext, Classical.choice, Quot.sound]

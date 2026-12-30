@@ -1,0 +1,38 @@
+name = "HamkinsLoweS42"
+version = "0.1.0"
+defaultTargets = ["Standalone"]
+
+[[require]]
+name = "mathlib"
+path = "/opt/mathlib"
+
+[[lean_lib]]
+name = "DeltaLog"
+roots = [
+  "DeltaLog.DeltaLogicBase",
+  "DeltaLog.ImproveModel",
+  "DeltaLog.DLModalDynamic",
+  "DeltaLog.DLForcingNames"
+]
+
+[[lean_lib]]
+name = "Standalone"
+roots = [
+  "Standalone.HL.HamkinsLoweModal",
+  "Standalone.HL.HamkinsLoweFiniteCanonicalCounterexample",
+  "Standalone.HL.HamkinsLoweIndependentControls",
+  "Standalone.HL.HamkinsLoweIntegrationAudit",
+  "Standalone.HL.ForcingModalHL",
+  "Standalone.HL.ForcingErgodicHL",
+  "Standalone.HL.ZFCForcingHL",
+  "Standalone.HL.ZFCForcingTheorem",
+  "Standalone.HL.ZFCCohenLevy",
+  "Standalone.HL.HamkinsLoweComplete",
+  "Standalone.HL.ZFCForcingIteration",
+  "Standalone.HL.HamkinsLoweMain",
+  "Standalone.HL.HamkinsLoweUnconditional",
+  "Standalone.HL.ZFCConstructibility",
+  "Standalone.HL.ZFCSatisfactionAndSquares",
+  "Standalone.HL.S42Unraveling",
+  "Standalone.HL.HamkinsLoweFinal"
+]

@@ -1,0 +1,3 @@
+PASS: build.log: 3090 jobs, exit 0; 2176 axiom reports standard; 7 scoped Classical.choice renderings verified externally
+PASS: build-standalone.log: 8730 jobs, exit 0; 2238 axiom reports standard; 7 scoped Classical.choice renderings verified externally
+PASS: final rooted theorem reports exactly [propext, Classical.choice, Quot.sound]

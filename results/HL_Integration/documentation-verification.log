@@ -1,0 +1,6 @@
+PASS: inventory and 18/18 source checksums
+PASS: target 3090 jobs and full Standalone 8730 jobs with warningAsError
+PASS: 2176/2238 build-wide axiom reports standard; 108/108 representative reports
+PASS: forbidden-construct scan and document identifier audit
+PASS: LaTeX quality and documentation checksums
+PASS: all 20 Standalone Lean files match the frozen pre-documentation baseline

@@ -1,5 +1,7 @@
 # Hamkins–Löwe S4.2 in Lean 4
 
+[![DOI](https://zenodo.org/badge/github/1517982426.svg)](https://doi.org/10.5281/zenodo.25830555)
+
 A verified Lean 4/Mathlib formalization of the rooted Hamkins–Löwe theorem for the
 modal logic of forcing, together with the 25-page monograph, the Tau Ceti roadmap,
 and the release audit artifacts.

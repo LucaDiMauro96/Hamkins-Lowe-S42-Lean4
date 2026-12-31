@@ -1,11 +1,9 @@
 % Copyright (c) 2026 Luca Di Mauro. Licensed under CC BY 4.0 (see LICENSE-DOCS).
-\documentclass[10pt,a4paper]{article}
+\documentclass[11pt,a4paper]{amsart}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[a4paper,margin=2.0cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs,array,longtable,tabularx}
 \usepackage{enumitem}
 \usepackage{xcolor}
@@ -16,21 +14,27 @@
 \usetikzlibrary{arrows.meta,positioning,calc,backgrounds,fit}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,bookmarks=true,pdfauthor={Luca Di Mauro},pdftitle={The Modal Logic of Forcing on Rooted CTM Cones}]{hyperref}
 
-\setlength{\emergencystretch}{1.8em}
+\usepackage[expansion=true]{microtype}
+\def\UrlFont{\microtypesetup{activate=false}\ttfamily}
+\setlength{\emergencystretch}{3.0em}
 \raggedbottom
+\setcounter{secnumdepth}{2}
 \numberwithin{equation}{section}
 \newcommand{\Lean}{\textup{\textsc{Lean}}\,4}
 \newcommand{\lean}[1]{\nolinkurl{#1}}
 \newcommand{\leanfile}[1]{\nolinkurl{#1}}
+\newcommand{\leanlong}[1]{{\footnotesize\nolinkurl{#1}}}
+\newcommand{\leanfilelong}[1]{{\footnotesize\nolinkurl{#1}}}
+\newcommand{\leanmodule}[1]{\texorpdfstring{\texttt{\protect\seqsplit{#1}}}{#1}}
 \newcommand{\ZFC}{\ensuremath{\mathrm{ZFC}}}
 \newcommand{\Sfourtwo}{\ensuremath{\mathsf{S4.2}}}
 \newcommand{\GCH}{\ensuremath{\mathsf{GCH}}}
-\newcommand{\stdax}{\texttt{[propext, Classical.choice, Quot.sound]}}
+\newcommand{\stdax}{\texttt{[propext,\allowbreak\ Classical.choice,\allowbreak\ Quot.sound]}}
 \newcommand{\Pstatus}{\textbf{[P]}}
 \newcommand{\Cstatus}{\textbf{[C]}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \lstdefinestyle{lean}{
-  basicstyle=\ttfamily\footnotesize,
+  basicstyle=\ttfamily\scriptsize,
   columns=fullflexible,
   keepspaces=true,
   showstringspaces=false,
@@ -75,7 +79,12 @@
     {₈}{{$_8$}}1 {₉}{{$_9$}}1
 }
 
-\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_%
+  \do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m%
+  \do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -87,15 +96,17 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{The Modal Logic of Forcing on Rooted CTM Cones\\
-\large A \Lean{} Monograph on S4.2, Constructibility, Internal
-\(\Delta\)-Systems, and FSS2 Buttons}
-\author{Luca Di Mauro\thanks{University of Catania, Catania, Italy. Research developed within the Open Math OS international research programme (SAIR Foundation). Repository: \url{https://github.com/LucaDiMauro96/Hamkins-Lowe-S42-Lean4}.}}
+\title[Rooted CTM Cones and S4.2]{The Modal Logic of Forcing on Rooted CTM Cones\\
+\mdseries\normalsize A Lean~4 Monograph on the Hamkins--L\"owe Theorem, Constructibility, Internal $\Delta$-Systems, and FSS2 Buttons}
+\author[L. Di Mauro]{Luca Di Mauro}
+\thanks{University of Catania, Catania, Italy. Research developed within the Open Math OS international research programme (SAIR Foundation). Repository: \url{https://github.com/LucaDiMauro96/Hamkins-Lowe-S42-Lean4}.}
 \date{December 2026}
+\keywords{Hamkins--L\"owe, S4.2, forcing, Lean 4, Mathlib4,
+CTM, constructibility, condensation, Delta systems, FSS2 buttons, nice names,
+formal verification.}
 
 \begin{document}
-\maketitle
-
+{\fontencoding{OT1}\fontfamily{lmr}\fontseries{m}\fontshape{n}\fontsize{9}{11}\selectfont\setbox0=\hbox{A}}
 \begin{abstract}
 \noindent
 Hamkins and L\"owe proved that, if \(\ZFC\) is consistent, the
@@ -125,21 +136,23 @@ falsified at the root itself. The unraveling is noncomputable and uses
 \lean{Classical.choice}; no choice-free construction or packaged decision
 procedure is claimed.
 
+\begingroup
+\raggedright
 The artifact comprises 17 canonical modules and 114,632 lines, with no
-\texttt{sorry}. All principal declarations use only \stdax{}.
-Source: \url{https://github.com/LucaDiMauro96/Hamkins-Lowe-S42-Lean4}.
+\texttt{sorry}. All principal declarations use only \stdax{}.\par
+\endgroup
+
+\noindent Source: \url{https://github.com/LucaDiMauro96/Hamkins-Lowe-S42-Lean4}.
 \end{abstract}
+\maketitle
 
-\medskip
-\noindent\textbf{Keywords:} Hamkins--L\"owe, S4.2, forcing, Lean 4, Mathlib4,
-CTM, constructibility, condensation, Delta systems, FSS2 buttons, nice names,
-formal verification.
 
-\tableofcontents
-\section{Introduction, Main Theorem, and Evolution of the Formalization}
+
+\section{Introduction}
 \label{sec:introduction}
+\enlargethispage{2pt}
 
-\subsection{Forcing as a modal semantics}
+\subsection{Rooted CTM forcing as a modal semantics}
 
 Hamkins and L\"owe interpreted \(\Box\varphi\) as ``\(\varphi\) holds in every
 set-forcing extension''. Assuming that \(\ZFC\) is consistent, their 2008
@@ -192,7 +205,7 @@ Section~\ref{sec:woodin} proves both the failure of unrestricted external
 S4.2 soundness and the positive \(.2\) law for the sentence semantics used by
 the main theorem.
 
-\subsection{The final theorem}
+\subsection{The rooted theorem in \leanmodule{Phase19.RootedAssembly}}
 
 The final declaration in \leanfile{Standalone/HL/HamkinsLoweFinal.lean} is the
 following, with no residual semantic constructor premise.
@@ -257,10 +270,10 @@ The concrete constructor accounts for the absence of selected-generic, seed,
 normalized-name-bound, product-complement, shared-low-prefix, or
 independent-control constructor premises. The detailed mathematical
 components and their exact Lean interfaces are developed in
-Sections~\ref{sec:modal}--\ref{sec:fss2}.
+Sections~\ref{sec:preliminaries}--\ref{sec:switches-fss2}.
 \end{remark}
 
-\subsection{Why the rooted hypotheses are present}
+\subsection{Countability, constructibility, and sentence valuations}
 \label{sec:root-hypotheses}
 
 The hypotheses of the main theorem perform three different jobs and should not
@@ -329,7 +342,7 @@ proved finite-completeness theorem is made here. Internal choice in a
 choice-free description of the unraveling.
 \end{remark}
 
-\subsection{From the finite modal core to the rooted forcing theorem}
+\subsection{From finite S4.2 completeness to rooted forcing validity}
 
 The project evolved through several independent but cumulative stages.
 
@@ -344,7 +357,7 @@ forced all reals into the carrier, precluded countability, and collapsed
 generic extensions to the ground model. Internal ZFC, countable subtypes and
 packaged generic extensions made the forcing relation non-trivial.
 
-\paragraph{Forcing semantics and constructibility.}
+\paragraph{Forcing and constructibility.}
 First-order sentences replaced predicate-valued placeholders. General
 two-step iteration supplied transitivity, while Woodin's non-amalgamating pair
 refuted literal directedness. A concrete box and fresh ground--ground products
@@ -364,7 +377,7 @@ bounded-Add factors then realized every finite FSS2 pattern extending the
 currently pressed buttons. The original \(\omega_n^L\)-noncardinality buttons
 remain outside the claim, as explained in Section~\ref{sec:fss2}.
 
-\subsection{Scope discipline}
+\subsection{Scope boundaries of the rooted formalization}
 
 Three exclusions are maintained throughout the monograph. First, no
 independence theorem is claimed for the original \(\omega_n^L\)-noncardinality
@@ -377,204 +390,23 @@ Birkhoff convergence and a faithful forcing/CH frequency lift remain outside
 the completed result. Finally, the main theorem is universally quantified over
 its inputs \(r\) and \(hr\): it neither constructs a CTM satisfying \(V=L\) nor
 proves the consistency of ZFC.
-\section{Modular Architecture of the Seventeen-File Development}
-\label{sec:architecture}
+\paragraph{Organization of the paper.}
+Section~\ref{sec:preliminaries} develops the modal and forcing preliminaries:
+finite filtration and baled pre-trees, relativized transitive ZFC semantics, and
+symbolic Bernoulli dynamics. Section~\ref{sec:woodin} establishes box-soundness,
+iteration principles, and Woodin non-amalgamation, while
+Section~\ref{sec:arithmetic} supplies internal constructibility and pointwise
+condensation. Section~\ref{sec:switches-fss2} combines positive de dicto GCH
+switches, internal generalized \(\Delta\)-systems, and normalized FSS2 buttons to
+realize the finite control patterns. Finally, Section~\ref{sec:formalization}
+describes the modular architecture, verification and adversarial audits, release
+artifacts, and the boundaries of the completed result.
 
-\subsection{Five dependency layers}
+\section{Preliminaries: Modal Logic S4.2 and Relativized Forcing}
+\label{sec:preliminaries}
 
-The canonical development contains seventeen complete source files in
-\leanfile{Standalone/HL/}, not re-export wrappers. The five layers separate
-concerns while retaining a single acyclic import graph. The final theorem's
-import closure contains fourteen of them: the six-formula counterexample,
-legacy integration audit and independent ergodic module are verified release
-components, but are not ancestors of \leanfile{HamkinsLoweFinal.lean}.
-
-\begin{enumerate}[leftmargin=2em,label=\Roman*.]
-  \item \textbf{Pure modal logic.} \leanfile{HamkinsLoweModal.lean} supplies
-  syntax, semantics, the Hilbert calculus and finite completeness. The
-  finite-canonical counterexample, independent controls, integration audit and
-  baled-pre-tree unraveling refine that core.
-  \item \textbf{Forcing syntax and symbolic dynamics.}
-  \leanfile{ForcingModalHL.lean} introduces first-order forcing syntax and
-  conditional translations; \leanfile{ForcingErgodicHL.lean} independently
-  develops symbolic trajectories, Bernoulli measures and almost-sure
-  frequencies.
-  \item \textbf{Relativized ZFC and forcing.}
-  \leanfile{ZFCForcingHL.lean} defines transitive models, posets, names and
-  genericity; \leanfile{ZFCForcingTheorem.lean} proves uniform forcing truth
-  and internal recursion; \leanfile{ZFCCohenLevy.lean} supplies concrete
-  Cohen/L\'evy constructions and Woodin non-amalgamation.
-  \item \textbf{Iteration and constructibility.}
-  \leanfile{HamkinsLoweComplete.lean} introduces CTM frames and semantic
-  boundaries. Products and general iteration are handled by
-  \leanfile{ZFCForcingIteration.lean} and \leanfile{HamkinsLoweMain.lean}.
-  \leanfile{HamkinsLoweUnconditional.lean} constructs the concrete box and
-  \(.2\). Internal constructibility comes from
-  \leanfile{ZFCConstructibility.lean}; satisfaction and square arithmetic are
-  completed in \leanfile{ZFCSatisfactionAndSquares.lean}.
-  \item \textbf{Final assembly.} \leanfile{HamkinsLoweFinal.lean} integrates
-  pointwise condensation, shifted switches, internal \(\Delta\)-systems, FSS2
-  syntax and normalized names, and closes the rooted theorem.
-\end{enumerate}
-
-Figure~\ref{fig:module-dag} displays the principal import dependencies; the
-census below records every module and its mathematical role.
-
-
-
-\subsection{Exact module census}
-
-The census below is computed from the sealed sources. The total is
-\textbf{114,632 lines}. The full declaration inventory, including [P]/[C]/def
-status and all SHA-256 hashes, is in \leanfile{results/HL_Integration/MODULES.md}.
-
-{\scriptsize
-\centering
-\renewcommand{\arraystretch}{1.08}
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{0.95\linewidth}{@{}r>{\raggedright\arraybackslash}p{0.38\linewidth}rY@{}}
-\toprule
-\# & Module & Lines & Principal content \\
-\midrule
-1 & \leanfile{HamkinsLoweModal.lean} & 1389 & S4.2 syntax, finite completeness and nondegenerate ratchets \\
-2 & \leanfile{HamkinsLoweFiniteCanonicalCounterexample.lean} & 286 & Six-formula canonical obstruction \\
-3 & \leanfile{HamkinsLoweIndependentControls.lean} & 909 & Independent controls, Jankov–Fine and finite joins \\
-4 & \leanfile{HamkinsLoweIntegrationAudit.lean} & 314 & Kernel regression tests for legacy interfaces \\
-5 & \leanfile{ForcingModalHL.lean} & 507 & First-order forcing syntax and conditional modal laws \\
-6 & \leanfile{ForcingErgodicHL.lean} & 818 & Bernoulli trajectories, ergodicity and i.i.d. frequencies \\
-7 & \leanfile{ZFCForcingHL.lean} & 3656 & Relativized ZFC models, posets, names and genericity \\
-8 & \leanfile{ZFCForcingTheorem.lean} & 14652 & Uniform forcing theorem and internal recursion/replacement \\
-9 & \leanfile{ZFCCohenLevy.lean} & 20460 & Cohen–Lévy infrastructure and Woodin non-amalgamation \\
-\bottomrule
-\end{tabularx}}
-
-\medskip
-
-\noindent\textit{Exact module census (continued).}
-
-{\scriptsize
-\centering
-\renewcommand{\arraystretch}{1.08}
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{0.95\linewidth}{@{}r>{\raggedright\arraybackslash}p{0.38\linewidth}rY@{}}
-\toprule
-\# & Module & Lines & Principal content \\
-\midrule
-10 & \leanfile{HamkinsLoweComplete.lean} & 751 & CTM frames, translation and semantic boundaries \\
-11 & \leanfile{ZFCForcingIteration.lean} & 1323 & Ground–ground products and two-step equality \\
-12 & \leanfile{HamkinsLoweMain.lean} & 2199 & General two-step iteration and rooted interfaces \\
-13 & \leanfile{HamkinsLoweUnconditional.lean} & 2662 & Concrete box syntax, .2 and control infrastructure \\
-14 & \leanfile{ZFCConstructibility.lean} & 2904 & Constructibility, canonical levels and L-cardinals \\
-15 & \leanfile{ZFCSatisfactionAndSquares.lean} & 8678 & Internal Tarski/Gödel arithmetic and closed V=L \\
-16 & \leanfile{S42Unraveling.lean} & 1185 & Baled-pre-tree unraveling and pre-lattice covers \\
-17 & \leanfile{HamkinsLoweFinal.lean} & 51939 & Condensation, switches, \(\Delta\)-systems, FSS2 and final theorem \\
-\bottomrule
-\end{tabularx}}
-
-\subsection{Declaration status used throughout}
-
-The status labels describe the shape of a declaration, not the presence of a
-proof hole. \Pstatus{} marks a concrete closed result, including a negative
-theorem. \Cstatus{} marks a compiled reduction whose conclusion still takes a
-project-specific semantic interface as an input, such as a box syntax, a
-control family or a name bound. \textbf{def} marks a definition, structure or
-constructor; a noncomputable definition can be a substantial completed
-construction. Conditional wrappers may later be closed by a concrete
-constructor, as happens for the final theorem. All of them elaborate without
-\texttt{sorry} and use only the standard axioms.
-
-\begin{figure}[!htbp]
-\centering
-\resizebox{0.98\textwidth}{!}{%
-\begin{tikzpicture}[
-  module/.style={draw, rounded corners, align=center, text width=2.05cm,
-    minimum height=0.68cm, inner sep=1pt, font=\scriptsize, fill=white},
-  release/.style={dashed,fill=gray!5},
-  layer/.style={draw=gray!45, rounded corners, inner sep=0.20cm},
-  dep/.style={-{Latex[length=2mm]}, semithick, gray!75!black},
-  lab/.style={font=\small\bfseries, anchor=east}
-]
-  \begin{scope}[local bounding box=L1]
-    \node[module] (modal) at (-4.8,0) {HamkinsLowe\\Modal};
-    \node[module] (controls) at (-2.4,0) {Independent\\Controls};
-    \node[module] (unravel) at (0,0) {S42\\Unraveling};
-    \node[module,release] (six) at (-4.8,1.35) {FiniteCanonical\\Counterexample};
-    \node[module,release] (audit) at (-2.4,1.35) {Integration\\Audit};
-  \end{scope}
-  \begin{scope}[on background layer]
-    \node[layer,fit=(L1),inner sep=0.25cm] (F1) {};
-  \end{scope}
-  \node[lab] at ([xshift=-3mm]F1.west) {I. Pure modal};
-
-  \begin{scope}[local bounding box=L2]
-    \node[module] (fmodal) at (-2.4,-2.0) {Forcing\\ModalHL};
-    \node[module,release] (ergodic) at (2.4,-2.0) {Forcing\\ErgodicHL};
-  \end{scope}
-  \begin{scope}[on background layer]
-    \node[layer,fit=(L2),inner sep=0.25cm] (F2) {};
-  \end{scope}
-  \node[lab] at ([xshift=-3mm]F2.west) {II. Syntax/dynamics};
-
-  \begin{scope}[local bounding box=L3]
-    \node[module] (zfc) at (-2.8,-4.0) {ZFCForcing\\HL};
-    \node[module] (theorem) at (0,-4.0) {ZFCForcing\\Theorem};
-    \node[module] (cohen) at (2.8,-4.0) {ZFC Cohen\\Levy};
-  \end{scope}
-  \begin{scope}[on background layer]
-    \node[layer,fit=(L3),inner sep=0.25cm] (F3) {};
-  \end{scope}
-  \node[lab,anchor=south east] at ([yshift=1mm]F3.north east)
-    {III. ZFC/forcing};
-
-  \begin{scope}[local bounding box=L4]
-    \node[module] (complete) at (-6.0,-6.0) {HamkinsLowe\\Complete};
-    \node[module] (iter) at (-3.6,-6.0) {Forcing\\Iteration};
-    \node[module] (main) at (-1.2,-6.0) {HamkinsLowe\\Main};
-    \node[module] (uncond) at (1.2,-6.0) {HamkinsLowe\\Unconditional};
-    \node[module] (construct) at (3.6,-6.0) {ZFC\\Constructibility};
-    \node[module] (satisfy) at (6.0,-6.0) {Satisfaction\\AndSquares};
-  \end{scope}
-  \begin{scope}[on background layer]
-    \node[layer,fit=(L4),inner sep=0.25cm] (F4) {};
-  \end{scope}
-  \node[lab] at ([xshift=-3mm]F4.west) {IV. Iteration/\(L\)};
-
-  \begin{scope}[local bounding box=L5]
-    \node[module,text width=2.3cm] (final) at (0,-8.1) {HamkinsLoweFinal};
-  \end{scope}
-  \begin{scope}[on background layer]
-    \node[layer,fit=(L5),inner sep=0.25cm] (F5) {};
-  \end{scope}
-  \node[lab] at ([xshift=-3mm]F5.west) {V. Assembly};
-
-  \draw[dep] (modal.north) -- (six.south);
-  \draw[dep] (modal.70) -- (audit.south west);
-  \draw[dep] (modal.east) -- (controls.west);
-  \draw[dep] (modal) -- (fmodal);
-  \draw[dep] (controls.east) -- (unravel.west);
-  \draw[dep] (fmodal.south) -- (complete.120);
-  \draw[dep] (zfc.east) -- (theorem.west);
-  \draw[dep] (theorem.east) -- (cohen.west);
-  \draw[dep] (cohen.south) -- (complete.north);
-  \draw[dep,rounded corners=2mm]
-    (unravel.east) -| (5.8,-4.75) -- (complete.60);
-  \draw[dep] (complete.east) -- (iter.west);
-  \draw[dep] (iter.east) -- (main.west);
-  \draw[dep] (main.east) -- (uncond.west);
-  \draw[dep] (uncond.east) -- (construct.west);
-  \draw[dep] (construct.east) -- (satisfy.west);
-  \draw[dep] (satisfy.south) -- (final.north);
-\end{tikzpicture}}
-\caption{Principal import dependencies by layer. An arrow \(A\to B\) means
-that module \(B\) imports module \(A\). Dashed nodes are verified release
-components outside the import closure of \leanfile{HamkinsLoweFinal.lean}.
-Every named module is a complete source in \leanfile{Standalone/HL/}.}
-\label{fig:module-dag}
-\end{figure}
-\section{Pure Modal Logic S4.2, Finite Filtration, and Baled Pre-Tree Unraveling}
+\subsection{S4.2 syntax and the Hilbert calculus in \leanmodule{HamkinsLoweModal}}
 \label{sec:modal}
-
-\subsection{Syntax, Kripke semantics, and the Hilbert calculus}
 
 The modal language is an inductive type with atoms, falsity, implication and
 \(\Box\). Derived connectives are defined rather than built into the grammar.
@@ -636,7 +468,7 @@ Theorems \lean{s42_soundness} and \lean{derives_sound} are proved by induction
 on these constructors. The relation \lean{Derives} separately tracks finite
 sets of hypotheses and supports the consistency arguments below.
 
-\subsection{Finite-model completeness through global canonicalization and filtration}
+\subsection{Finite completeness by canonicalization and filtration}
 
 \begin{theorem}[Finite-model completeness]
 If \(\varphi\) is valid at every world of every finite S4.2 frame, then
@@ -682,7 +514,7 @@ This argument does not prove that a finite closure already carries a
 transitive canonical relation. That separate issue is settled by the following
 counterexample.
 
-\subsection{The six-formula obstruction}
+\subsection{The six-formula canonical-frame obstruction}
 
 Let
 \[
@@ -742,7 +574,7 @@ The missing intermediate is informative: \(\Gamma\vdash\Box\Box p\), yet
 \lean{rooted_filtration_transitivity} are proved, so the example is not a
 counterexample to the global construction used above.
 
-\subsection{The six-world absence of finite joins}
+\subsection{The six-world frame and absence of finite joins}
 
 A second, distinct counterexample addresses the pre-lattice hypothesis needed
 by control simulation. The finite frame \lean{sixFrame} is S4.2 by
@@ -780,7 +612,7 @@ completeness alone cannot supply the finite joins required by the control
 simulation.
 \end{remark}
 
-\subsection{Rooted baled pre-trees and their covers}
+\subsection{Rooted baled pre-trees and covers in \leanmodule{S42Unraveling}}
 
 The structural definition retains the root and a largest bale/cluster. Outside
 that cluster, predecessors are linearly ordered.
@@ -867,7 +699,7 @@ node-for-node reproduction of the inclusion-maximal-chain description in the
 paper proof. This qualification is part of the formal statement, not a hidden
 simplification of its content.
 
-\subsection{A worked finite control example}
+\subsection{A worked ten-world finite-control cover}
 \label{sec:worked-control}
 
 \begin{example}[The ten-world cover of the six-world obstruction]
@@ -945,10 +777,8 @@ The example uses the following declarations:
   \item \lean{ZFCForcingIteration.General.two_step_iteration_trans}.
 \end{itemize}
 \end{remark}
-\section{Transitive ZFC Models, Forcing Semantics, and Symbolic Trajectory Dynamics}
+\subsection{Relativized ZFC models in \leanmodule{ZFCForcingHL}}
 \label{sec:zfc-ergodic}
-
-\subsection{Relativized transitive ZFC models}
 
 The model interface is built from formula-internal ZFC operations. Separation
 and Replacement use genuine \(\{\in\}\)-syntax; power set is relativized to
@@ -980,7 +810,7 @@ Replacement forced every name valuation to remain in the ground model, and
 that older interface, not conjectures about the new one. The relativized model
 supports countable CTMs and nonidentity generic extensions.
 
-\subsection{Packaged generic extensions and closure of \texorpdfstring{\(M[G]\)}{M[G]}}
+\subsection{\leanmodule{PNameGenericExtension} and ZFC closure}
 
 Forcing accessibility is existential but substantive: it requires an internal
 poset, a generic filter and a packaged extension.
@@ -1022,7 +852,7 @@ recursion. In particular, \lean{NeemanReplacement.internalReplacement_of_uniform
 and \lean{InternalRecursion.internal_recursion_exists_unique} support the ZFC
 closure theorem rather than a mere truth-of-forced-formulas statement.
 
-\subsection{First-order forcing syntax and conditional translations}
+\subsection{First-order forcing syntax in \leanmodule{ForcingModalHL}}
 
 \leanfile{ForcingModalHL.lean} defines \lean{SetSentence} as an actual
 first-order sentence in the membership language, not a predicate
@@ -1039,7 +869,7 @@ the bundled \lean{ForcingFrameLaws}. These are conditional interfaces [C], not
 unproved instances. Their concrete CTM implementations are addressed in
 Section~\ref{sec:woodin}.
 
-\subsection{Symbolic trajectories and Bernoulli measures}
+\subsection{Bernoulli trajectories in \leanmodule{ForcingErgodicHL}}
 
 The ergodic development uses symbolic trajectories \(\mathbb N\to A\), with
 one-sided shift, finite observations, cylinders and a Bernoulli product
@@ -1069,8 +899,8 @@ measure by the one-sided shift, this is precisely ergodicity.
 \end{proof}
 
 \begin{remark}[Formalization in Lean 4]
-The tail argument uses \lean{measurableSet_tail_of_invariant} and
-\lean{bernoulliMeasure_invariant_eq_zero_or_one}; no nondegeneracy hypothesis
+The tail argument uses \leanlong{measurableSet_tail_of_invariant} and
+\leanlong{bernoulliMeasure_invariant_eq_zero_or_one}; no nondegeneracy hypothesis
 on the Bernoulli weights is required.
 \end{remark}
 
@@ -1081,7 +911,7 @@ existence of the limiting frequency, equal to the indicator integral, using
 distribution and integrability are established explicitly. Eventual buttons
 have frequency one by \lean{asymptotic_button_frequency_independent_on}.
 
-\subsection{Weight dependence of a symbolic switch}
+\subsection{Symbolic switch weight dependence in \leanmodule{ForcingErgodicHL}}
 
 \begin{theorem}[Full nondegenerate symbolic switch]
 For every \(0<p<1\), there is a probability measure on
@@ -1123,10 +953,10 @@ Markov dynamics, arbitrary Birkhoff convergence and a faithful CH event remains
 outside the completed Hamkins--L\"owe release. The declaration
 \lean{ae_limit_frequency_exists_of_birkhoff} is only a conditional interface,
 not the arbitrary-ergodic theorem.
-\section{Syntactic Box-Soundness, Two-Step Iterations, and Woodin Non-Amalgamation}
+\section{Box-Soundness, Iterations, and Woodin Non-Amalgamation}
 \label{sec:woodin}
 
-\subsection{The non-amalgamating pair}
+\subsection{Woodin non-amalgamation in \leanmodule{ZFCCohenLevy}}
 
 Non-amalgamation is a statement about forcing relations, not about propositional
 formulas. Two sibling extensions have no common further forcing extension:
@@ -1211,7 +1041,7 @@ contradiction. This is \lean{ax2_not_externalForcingValid};
 theorem that fails under unrestricted external validity. The final rooted
 theorem therefore does not use \lean{ExternalForcingValid}.
 
-\subsection{A concrete first-order forcing box}
+\subsection{Concrete forcing-box syntax in \leanmodule{HamkinsLoweUnconditional}}
 
 The positive \(.2\) theorem starts with an implemented syntax, not with the
 false directedness principle. The interface \lean{CTMForcingBoxSyntax} requires
@@ -1234,7 +1064,7 @@ sentence-modal \lean{CTMFirstOrderForcingTwoLaw}:
   \Diamond\Box\varphi\Rightarrow\Box\Diamond\varphi.
 \]
 
-\subsection{Ground--ground products and the syntactic \texorpdfstring{\(.2\)}{.2} law}
+\subsection{Ground--ground products and sentence-modal \texorpdfstring{\(.2\)}{.2}}
 
 The product development computes the product carrier exactly as the two-step
 carrier:
@@ -1289,7 +1119,7 @@ The central product lemmas are:
   \item \lean{groundGroundProductProjection};
   \item \lean{product_extension_eq_twoStep};
   \item \lean{ZFCForcingIteration.ProductSwap.productExtension_swap_eq};
-  \item \lean{ZFCForcingIteration.ProductCarrier.forcingExtends_initialStage_product}.
+  \item \leanlong{ZFCForcingIteration.ProductCarrier.forcingExtends_initialStage_product}.
 \end{itemize}
 The last two identify the product model above the second branch and above the
 fresh first-stage model, respectively.
@@ -1299,7 +1129,7 @@ Applying this theorem to \lean{BoxSyntax.ctmForcingBoxSyntax} gives the concrete
 closed CTM \(.2\) term. The wrapper over an arbitrary correct box is
 appropriately marked [C] in the inventory; the concrete application is [P].
 
-\subsection{General two-step iteration}
+\subsection{Two-step iteration in \leanmodule{ZFCForcingIteration.General}}
 
 Ground--ground composition is a special case in which the second poset is a
 lift of a ground-model poset:
@@ -1342,10 +1172,10 @@ ground-lift special case. It yields
 \lean{sentenceForcingFrame_isTransitive}: every CTM sentence-forcing frame is
 transitive. Together with the concrete \(.2\) law, it supplies the semantic
 soundness ingredients for the rooted control assembly.
-\section{Internal Gödel–Tarski Satisfaction, Hessenberg Codes, and Pointwise Condensation}
+\section{Internal Constructibility and Pointwise Condensation}
 \label{sec:arithmetic}
 
-\subsection{Finite coded satisfaction}
+\subsection{Finite coded satisfaction in \leanmodule{ZFCSatisfactionAndSquares}}
 
 The satisfaction layer represents raw formulas, tuples, assignments and their
 realization by internal sets. \lean{rawCode_injective} and the arithmetic
@@ -1418,7 +1248,7 @@ theorem ctmRealize_V_eq_L_sentence (M : CTM.{u}) :
 This is the export used by the main theorem, not an older constructor taking a
 satisfaction formula as an extra premise.
 
-\subsection{Canonical constructible levels and forcing absoluteness}
+\subsection{Canonical constructible levels in \leanmodule{ZFCConstructibility}}
 
 Canonical levels \lean{canonicalLLevel} are unique by
 \lean{lHierarchyApprox_exists_unique}. Their membership and definable-over
@@ -1448,7 +1278,7 @@ ground model and the level computed in the extension must be identical. This
 supplies the absoluteness used by FSS2 syntax and pointwise condensation.
 \end{proof}
 
-\subsection{Internal Hessenberg square codes}
+\subsection{Internal Hessenberg square codes in \leanmodule{HamkinsLoweFinal}}
 
 The arithmetic layer constructs internal injections, not external cardinal
 comparisons. At current-cardinal representatives, the canonical square code
@@ -1496,7 +1326,7 @@ These square and product codes are used for successor-cardinal arithmetic,
 small-subset bounds, covers and normalized-name counting throughout the final
 module.
 
-\subsection{Pointwise condensation of canonical levels}
+\subsection{Pointwise condensation in \leanmodule{SwarmM1.PointwiseCondensation}}
 
 The principal condensation statement concerns the image of a canonical level
 under an elementary Mostowski collapse. The exact declaration makes the hull
@@ -1551,7 +1381,7 @@ The argument is pointwise and does not identify the whole collapse with a
 canonical level. A separate explicit transitive region demonstrates why that
 stronger assertion is false.
 
-\subsection{From pointwise condensation to finite canonical GCH}
+\subsection{Finite canonical GCH from \texorpdfstring{\(V=L\)}{V=L}}
 
 Genuine \(V=L\) supplies every set in a small canonical level:
 \lean{exists_smallCanonicalLevel_of_VEqualsL}. The equivalence
@@ -1598,10 +1428,11 @@ The central existence theorem is
 
 Root constructible GCH is therefore proved from genuine \(V=L\) through internal
 condensation, without external cardinality transport.
-\section{Positive De Dicto GCH Switches and Internal Pivotal Delta-Systems}
-\label{sec:switches-delta}
+\section{De Dicto GCH Switches and Normalized FSS2 Buttons}
+\label{sec:switches-fss2}
 
-\subsection{The fixed-index obstruction}
+\subsection{The fixed-index GCH obstruction}
+\label{sec:switches-delta}
 
 The fixed-\(L\) GCH predicates do not provide two independent one-step
 switches. A common countable L\'evy collapse makes both predicates
@@ -1642,12 +1473,12 @@ family, or the rooted modal theorem.
 
 \begin{remark}[Formalization in Lean 4]
 The simultaneous collapse is
-\lean{CollapseExistence.exists_ctm_forcingExtends_internalBij_omega_pair};
+\leanlong{CollapseExistence.exists_ctm_forcingExtends_internalBij_omega_pair};
 the CH equivalence is \lean{gchAt_exists_countable_iff_CH}, and the modal
 obstruction is \lean{no_oneStep_controls_of_cone_CH_equivalent}.
 \end{remark}
 
-\subsection{The singular stage and the positive de dicto family}
+\subsection{Shifted de dicto GCH switches}
 
 The stage \(m=0\), based at \(\aleph_\omega\), is not treated as regular. The
 external arithmetic check is explicit:
@@ -1675,7 +1506,7 @@ with \lean{shiftedGCH}, namely GCH at the current stage
 \(\aleph_{\omega+n+1}\) and its successor. The current base and successor are
 recomputed in every extension; they are not frozen in \(L\).
 
-\subsection{Lower-preserving flips from a local chain condition}
+\subsection{Lower-preserving flips and local chain conditions}
 
 The remaining arithmetic interface is local to a predecessor's current GCH:
 
@@ -1708,14 +1539,14 @@ implemented intermediate interface is \lean{lowerPreservingShiftedFlips_local},
 with \lean{SwarmM2.LocalGCHOff.LocalGCHAddChainCondition} as its premise.
 
 For the release's FSS2 control assembly, the strengthened operations
-\lean{exists_ctm_setTrue_shiftedSwitch_fss2_reflect} and
-\lean{exists_ctm_setFalse_shiftedSwitch_fss2_reflect} reflect the FSS2
+\leanlong{exists_ctm_setTrue_shiftedSwitch_fss2_reflect} and
+\leanlong{exists_ctm_setFalse_shiftedSwitch_fss2_reflect} reflect the FSS2
 sentence buttons themselves, not merely the older fixed-\(L\) family. The
 constructor \lean{rootedFSS2Flips} packages these operations, obtaining the
 local chain condition from
 \lean{canonicalInternalDeltaSystems_of_pivotalRecursion}.
 
-\subsection{Why popular fibres are not a shortcut}
+\subsection{Why popular fibres are not a chain-condition shortcut}
 
 The canonical popular-fibre interface is false at every CTM and finite stage:
 
@@ -1750,7 +1581,7 @@ the proposed popular-fibre bound before any GCH hypothesis is used.
 The counterexample refutes the shortcut, not the internal \(\Delta\)-system
 property itself.
 
-\subsection{Internal generalized Delta-systems}
+\subsection{Internal generalized \texorpdfstring{\(\Delta\)}{Delta}-systems by pivotal recursion}
 
 The internal property requires the family, the output subfamily, the root and
 all size data to belong to the model. Largeness is expressed by the absence of
@@ -1812,10 +1643,8 @@ reduction is \lean{canonicalInternalDeltaSystems_of_boundedIntersection}. The
 completed constructor is
 \lean{canonicalInternalDeltaSystems_of_pivotalRecursion}.
 \end{remark}
-\section{Normalized FSS2 Buttons, Compatibility Reflection, and Rooted Finite-Pattern Realization}
+\subsection{Original \texorpdfstring{\(\omega_n^L\)}{omega(n,L)} buttons: scope and formal status}
 \label{sec:fss2}
-
-\subsection{Bibliographic and formal status of the original buttons}
 
 The original button \(b_n\) asserts that \(\omega_n^L\) is not a cardinal.
 Hamkins--Leibman--L\"owe explain that finite patterns can be pushed over \(L\),
@@ -1840,7 +1669,7 @@ arXiv:1207.5841. The Lean development proves a finite-local analogue required
 by rooted controls, not that arbitrary infinite proposition or its full-product
 preservation theorem.
 
-\subsection{Exact FSS2 semantics and first-order syntax}
+\subsection{FSS2 semantics and first-order syntax}
 
 The semantic button is an internal injection graph:
 \begin{lstlisting}[style=lean]
@@ -1873,7 +1702,7 @@ is false.
 Current-cardinal representatives \(\kappa_n=|\aleph_n^L|\), rather than the
 displayed constructible ordinals themselves, drive the bounded-Add factors.
 
-\subsection{Normalized names and small-section counting}
+\subsection{Normalized names: \leanmodule{smallSectionNames} and \leanmodule{smallNameCode}}
 
 A normalized nice name retains positive conditions in selected maximal
 antichain fibres:
@@ -1962,7 +1791,7 @@ the parameter needed for uniform antichain selection. Raw
 \lean{candidateSubsets} is only the ambient validity set, not the claimed
 sharp bound.
 
-\subsection{Literal factor inclusions and compatibility reflection}
+\subsection{\leanmodule{levyPadGraph} inclusions and compatibility reflection}
 
 The literal inclusion \(P_k\to P_{k+1}\) enlarges support and coordinate
 domains while preserving the same strict support witness:
@@ -2016,7 +1845,7 @@ successor factor; pulling it back and weakening the bound gives
 GCH at \(\kappa_n\) and \(P_m.P\hookrightarrow\mathcal P(\kappa_n)\), including
 the boundary \(n=m+1\). No GCH premise at \(m+1\) is used.
 
-\subsection{The one-factor preservation theorem}
+\subsection{One-factor FSS2 preservation}
 
 \begin{theorem}[Single-factor step]
 Assume the uniform single-factor low-name-bound hypothesis. Let \(w\) be a CTM
@@ -2058,7 +1887,7 @@ The active-coordinate theorem is
 \lean{fss2Button_persistent}.
 \end{remark}
 
-\subsection{Ascending realization of every finite pattern}
+\subsection{Ascending realization of finite FSS2 patterns}
 
 The following exact induction invariant is the heart of the finite-local
 construction:
@@ -2164,7 +1993,7 @@ finite pattern \textbf{extending the currently pressed buttons}, not a pattern t
 contradicts a persistent truth. Empty and singleton patterns follow from the
 same induction; no infinite simultaneous product is constructed.
 
-\subsection{Concrete constructor and final assembly}
+\subsection{The concrete constructor in \leanmodule{Phase19.RootedAssembly}}
 
 The conditional wrapper
 \lean{hamkins_lowe_unconditional_rooted_of_smallSectionNameBound} still takes
@@ -2181,10 +2010,205 @@ No universal complement-preservation premise for the full-support product is
 used. The source proposition supplies the button family and the mathematical
 blueprint; the formal proof discharges a different, finite-local induction
 whose every step is checked in the kernel.
-\section{Verification Matrix, Audit Methodology, and Release Artifacts}
-\label{sec:verification}
+\section{Formalization Architecture, Audit, and Conclusion}
+\label{sec:formalization}
 
-\subsection{Verification matrix}
+\subsection{Seventeen-module dependency architecture}
+\label{sec:architecture}
+
+The canonical development contains seventeen complete source files in
+\leanfile{Standalone/HL/}, not re-export wrappers. The five layers separate
+concerns while retaining a single acyclic import graph. The final theorem's
+import closure contains fourteen of them: the six-formula counterexample,
+legacy integration audit and independent ergodic module are verified release
+components, but are not ancestors of \leanfile{HamkinsLoweFinal.lean}.
+
+\begin{enumerate}[leftmargin=2em,label=\Roman*.]
+  \item \textbf{Pure modal logic.} \leanfile{HamkinsLoweModal.lean} supplies
+  syntax, semantics, the Hilbert calculus and finite completeness. The
+  finite-canonical counterexample, independent controls, integration audit and
+  baled-pre-tree unraveling refine that core.
+  \item \textbf{Forcing syntax and symbolic dynamics.}
+  \leanfile{ForcingModalHL.lean} introduces first-order forcing syntax and
+  conditional translations; \leanfile{ForcingErgodicHL.lean} independently
+  develops symbolic trajectories, Bernoulli measures and almost-sure
+  frequencies.
+  \item \textbf{Relativized ZFC and forcing.}
+  \leanfile{ZFCForcingHL.lean} defines transitive models, posets, names and
+  genericity; \leanfile{ZFCForcingTheorem.lean} proves uniform forcing truth
+  and internal recursion; \leanfile{ZFCCohenLevy.lean} supplies concrete
+  Cohen/L\'evy constructions and Woodin non-amalgamation.
+  \item \textbf{Iteration and constructibility.}
+  \leanfile{HamkinsLoweComplete.lean} introduces CTM frames and semantic
+  boundaries. Products and general iteration are handled by
+  \leanfile{ZFCForcingIteration.lean} and \leanfile{HamkinsLoweMain.lean}.
+  \leanfile{HamkinsLoweUnconditional.lean} constructs the concrete box and
+  \(.2\). Internal constructibility comes from
+  \leanfile{ZFCConstructibility.lean}; satisfaction and square arithmetic are
+  completed in \leanfile{ZFCSatisfactionAndSquares.lean}.
+  \item \textbf{Final assembly.} \leanfile{HamkinsLoweFinal.lean} integrates
+  pointwise condensation, shifted switches, internal \(\Delta\)-systems, FSS2
+  syntax and normalized names, and closes the rooted theorem.
+\end{enumerate}
+
+Figure~\ref{fig:module-dag} displays the principal import dependencies; the
+census below records every module and its mathematical role.
+
+
+
+\subsection{Exact census of the \leanmodule{Standalone/HL} modules}
+
+The census below is computed from the sealed sources. The total is
+\textbf{114,632 lines}. The full declaration inventory, including [P]/[C]/def
+status and all SHA-256 hashes, is in \leanfile{results/HL_Integration/MODULES.md}.
+
+{\scriptsize
+\centering
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{0.95\linewidth}{@{}r>{\raggedright\arraybackslash}p{0.38\linewidth}rY@{}}
+\toprule
+\# & Module & Lines & Principal content \\
+\midrule
+1 & \leanfile{HamkinsLoweModal.lean} & 1389 & S4.2 syntax, finite completeness and nondegenerate ratchets \\
+2 & \leanfile{HamkinsLoweFiniteCanonicalCounterexample.lean} & 286 & Six-formula canonical obstruction \\
+3 & \leanfile{HamkinsLoweIndependentControls.lean} & 909 & Independent controls, Jankov–Fine and finite joins \\
+4 & \leanfile{HamkinsLoweIntegrationAudit.lean} & 314 & Kernel regression tests for legacy interfaces \\
+5 & \leanfile{ForcingModalHL.lean} & 507 & First-order forcing syntax and conditional modal laws \\
+6 & \leanfile{ForcingErgodicHL.lean} & 818 & Bernoulli trajectories, ergodicity and i.i.d. frequencies \\
+7 & \leanfile{ZFCForcingHL.lean} & 3656 & Relativized ZFC models, posets, names and genericity \\
+8 & \leanfile{ZFCForcingTheorem.lean} & 14652 & Uniform forcing theorem and internal recursion/replacement \\
+9 & \leanfile{ZFCCohenLevy.lean} & 20460 & Cohen–Lévy infrastructure and Woodin non-amalgamation \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+
+\noindent\textit{Exact module census (continued).}
+
+{\scriptsize
+\centering
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{0.95\linewidth}{@{}r>{\raggedright\arraybackslash}p{0.38\linewidth}rY@{}}
+\toprule
+\# & Module & Lines & Principal content \\
+\midrule
+10 & \leanfile{HamkinsLoweComplete.lean} & 751 & CTM frames, translation and semantic boundaries \\
+11 & \leanfile{ZFCForcingIteration.lean} & 1323 & Ground–ground products and two-step equality \\
+12 & \leanfile{HamkinsLoweMain.lean} & 2199 & General two-step iteration and rooted interfaces \\
+13 & \leanfile{HamkinsLoweUnconditional.lean} & 2662 & Concrete box syntax, .2 and control infrastructure \\
+14 & \leanfile{ZFCConstructibility.lean} & 2904 & Constructibility, canonical levels and L-cardinals \\
+15 & \leanfile{ZFCSatisfactionAndSquares.lean} & 8678 & Internal Tarski/Gödel arithmetic and closed V=L \\
+16 & \leanfile{S42Unraveling.lean} & 1185 & Baled-pre-tree unraveling and pre-lattice covers \\
+17 & \leanfile{HamkinsLoweFinal.lean} & 51939 & Condensation, switches, \(\Delta\)-systems, FSS2 and final theorem \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Declaration status and standard-axiom discipline}
+
+The status labels describe the shape of a declaration, not the presence of a
+proof hole. \Pstatus{} marks a concrete closed result, including a negative
+theorem. \Cstatus{} marks a compiled reduction whose conclusion still takes a
+project-specific semantic interface as an input, such as a box syntax, a
+control family or a name bound. \textbf{def} marks a definition, structure or
+constructor; a noncomputable definition can be a substantial completed
+construction. Conditional wrappers may later be closed by a concrete
+constructor, as happens for the final theorem. All of them elaborate without
+\texttt{sorry} and use only the standard axioms.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  module/.style={draw, rounded corners, align=center, text width=2.05cm,
+    minimum height=0.68cm, inner sep=1pt, font=\scriptsize, fill=white},
+  release/.style={dashed,fill=gray!5},
+  layer/.style={draw=gray!45, rounded corners, inner sep=0.20cm},
+  dep/.style={-{Latex[length=2mm]}, semithick, gray!75!black},
+  lab/.style={font=\small\bfseries, anchor=east}
+]
+  \begin{scope}[local bounding box=L1]
+    \node[module] (modal) at (-4.8,0) {HamkinsLowe\\Modal};
+    \node[module] (controls) at (-2.4,0) {Independent\\Controls};
+    \node[module] (unravel) at (0,0) {S42\\Unraveling};
+    \node[module,release] (six) at (-4.8,1.35) {FiniteCanonical\\Counterexample};
+    \node[module,release] (audit) at (-2.4,1.35) {Integration\\Audit};
+  \end{scope}
+  \begin{scope}[on background layer]
+    \node[layer,fit=(L1),inner sep=0.25cm] (F1) {};
+  \end{scope}
+  \node[lab] at ([xshift=-3mm]F1.west) {I. Pure modal};
+
+  \begin{scope}[local bounding box=L2]
+    \node[module] (fmodal) at (-2.4,-2.0) {Forcing\\ModalHL};
+    \node[module,release] (ergodic) at (2.4,-2.0) {Forcing\\ErgodicHL};
+  \end{scope}
+  \begin{scope}[on background layer]
+    \node[layer,fit=(L2),inner sep=0.25cm] (F2) {};
+  \end{scope}
+  \node[lab] at ([xshift=-3mm]F2.west) {II. Syntax/dynamics};
+
+  \begin{scope}[local bounding box=L3]
+    \node[module] (zfc) at (-2.8,-4.0) {ZFCForcing\\HL};
+    \node[module] (theorem) at (0,-4.0) {ZFCForcing\\Theorem};
+    \node[module] (cohen) at (2.8,-4.0) {ZFC Cohen\\Levy};
+  \end{scope}
+  \begin{scope}[on background layer]
+    \node[layer,fit=(L3),inner sep=0.25cm] (F3) {};
+  \end{scope}
+  \node[lab,anchor=south east] at ([yshift=1mm]F3.north east)
+    {III. ZFC/forcing};
+
+  \begin{scope}[local bounding box=L4]
+    \node[module] (complete) at (-6.0,-6.0) {HamkinsLowe\\Complete};
+    \node[module] (iter) at (-3.6,-6.0) {Forcing\\Iteration};
+    \node[module] (main) at (-1.2,-6.0) {HamkinsLowe\\Main};
+    \node[module] (uncond) at (1.2,-6.0) {HamkinsLowe\\Unconditional};
+    \node[module] (construct) at (3.6,-6.0) {ZFC\\Constructibility};
+    \node[module] (satisfy) at (6.0,-6.0) {Satisfaction\\AndSquares};
+  \end{scope}
+  \begin{scope}[on background layer]
+    \node[layer,fit=(L4),inner sep=0.25cm] (F4) {};
+  \end{scope}
+  \node[lab] at ([xshift=-3mm]F4.west) {IV. Iteration/\(L\)};
+
+  \begin{scope}[local bounding box=L5]
+    \node[module,text width=2.6cm] (final) at (0,-8.1) {HamkinsLoweFinal};
+  \end{scope}
+  \begin{scope}[on background layer]
+    \node[layer,fit=(L5),inner sep=0.25cm] (F5) {};
+  \end{scope}
+  \node[lab] at ([xshift=-3mm]F5.west) {V. Assembly};
+
+  \draw[dep] (modal.north) -- (six.south);
+  \draw[dep] (modal.70) -- (audit.south west);
+  \draw[dep] (modal.east) -- (controls.west);
+  \draw[dep] (modal) -- (fmodal);
+  \draw[dep] (controls.east) -- (unravel.west);
+  \draw[dep] (fmodal.south) -- (complete.120);
+  \draw[dep] (zfc.east) -- (theorem.west);
+  \draw[dep] (theorem.east) -- (cohen.west);
+  \draw[dep] (cohen.south) -- (complete.north);
+  \draw[dep,rounded corners=2mm]
+    (unravel.east) -| (5.8,-4.75) -- (complete.60);
+  \draw[dep] (complete.east) -- (iter.west);
+  \draw[dep] (iter.east) -- (main.west);
+  \draw[dep] (main.east) -- (uncond.west);
+  \draw[dep] (uncond.east) -- (construct.west);
+  \draw[dep] (construct.east) -- (satisfy.west);
+  \draw[dep] (satisfy.south) -- (final.north);
+\end{tikzpicture}}
+\caption{Principal import dependencies by layer. An arrow \(A\to B\) means
+that module \(B\) imports module \(A\). Dashed nodes are verified release
+components outside the import closure of \leanfile{HamkinsLoweFinal.lean}.
+Every named module is a complete source in \leanfile{Standalone/HL/}.}
+\label{fig:module-dag}
+\end{figure}
+
+\clearpage
+\subsection{Verification matrix for the rooted theorem}
+\label{sec:verification}
 
 The matrix distinguishes concrete results, conditional interfaces, excluded
 claims and separate future work. A [C] entry is not a proof hole; it is a
@@ -2290,7 +2314,7 @@ Markov/general Birkhoff/CH lift & Out of scope &
 \bottomrule
 \end{tabularx}}
 
-\subsection{Adversarial audit methodology}
+\subsection{Adversarial audits of names, factors, and assembly}
 
 The Phase-19 candidate was read and independently recompiled. Three reviews
 covered name counting, factor certificates and final assembly, finding no
@@ -2301,7 +2325,7 @@ from the integration, builds and axiom checks.
 
 A documentary audit covered module census, scientific and bibliographic
 claims, and release/LaTeX/roadmap hygiene. A further three-member audit
-examined all nine sections at the released hash; its accepted reports are
+examined the full paper at the released hash; its accepted reports are
 archived as \leanfile{current-source-sections-*.md}. Its review cycles corrected
 the external-valuation and fresh-product genericity orders. Members worked
 read-only, while builds and axiom checks are separate evidence. No self-review
@@ -2313,7 +2337,7 @@ implicit parameters, model-relative definitions and the exact meaning of
 \lean{CTMForcingValidAt}, \lean{FSS2Button}, \lean{SetAt},
 \lean{smallSubsetUniverse} and \lean{CanonicalInternalDeltaSystems}.
 
-\subsection{Deterministic integrity checks}
+\subsection{Deterministic builds, axiom reports, and source hashes}
 
 The sealed final module has SHA-256
 \begin{center}
@@ -2346,7 +2370,8 @@ The seven legacy reports that print \texttt{choice} under
 \lean{open Classical} are independently reprinted externally as
 \lean{Classical.choice}; they are not additional axioms.
 
-\subsection{Release artifacts}
+\subsection{Scope boundaries, release artifacts, and conclusion}
+
 
 The authoritative package is \leanfile{results/HL_Integration/README.md}
 \cite{HLIntegration}. Its principal files are:
@@ -2355,7 +2380,7 @@ The authoritative package is \leanfile{results/HL_Integration/README.md}
         machine-readable module inventories;
   \item \leanfile{SHA256SUMS}: the seventeen source hashes and
         \texttt{lakefile.toml};
-  \item \leanfile{STANDALONE_LEAN_BASELINE.SHA256SUMS}: the frozen twenty-file
+  \item \leanfilelong{STANDALONE_LEAN_BASELINE.SHA256SUMS}: the frozen twenty-file
         HL+PDL baseline;
   \item \leanfile{axiom-commands.txt} and \leanfile{axioms.log}: the
         stdin-based audit, without creating a Lean source file;
@@ -2391,6 +2416,16 @@ sha256sum -c results/HL_Integration/DOCUMENTATION_SHA256SUMS
 No commit or push is part of this verification. Unrelated working-tree changes
 are preserved rather than reverted, and the release is prepared for the
 selective commit described above.
+
+\paragraph{Conclusion.}
+The completed development proves the rooted Hamkins--L\"owe equivalence for every
+CTM root realizing \(V=L\), with first-order sentence valuations on its forcing
+cone. The finite modal construction, relativized forcing semantics, internal
+constructibility, shifted GCH switches, and normalized FSS2 buttons are integrated
+without residual semantic constructor premises. The exclusions recorded above for
+the original \(\omega_n^L\) buttons, universal full-product preservation,
+full-frame control outside the root cone, and the unfinished ergodic extensions
+delimit the result precisely.
 
 \begin{thebibliography}{9}
 \footnotesize
